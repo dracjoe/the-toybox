@@ -108,6 +108,13 @@ include("scripts_toybox.misc.tinted_rooms.enums")
 include("scripts_toybox.misc.tinted_rooms.tinted_room_logic")
 include("scripts_toybox.misc.tinted_rooms.minimap_logic")
 include("scripts_toybox.misc.tinted_rooms.room_effects")
+-- PLAGUES
+include("scripts_toybox.misc.plagues.enums")
+include("scripts_toybox.misc.plagues.main_menu")
+--include("scripts_toybox.misc.plagues.pause_menu")
+include("scripts_toybox.misc.plagues.effects.agnosia")
+include("scripts_toybox.misc.plagues.effects.misfortune")
+include("scripts_toybox.misc.plagues.effects.chastity")
 
 include("scripts_toybox.misc.custom_card_pool")
 include("scripts_toybox.misc.golden_key_logic")

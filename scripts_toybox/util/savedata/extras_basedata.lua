@@ -92,6 +92,8 @@ local BASEDATA = {
 
     BROTHERHOOD_ENTERED_ANGEL = false,
 
+    ACTIVE_PLAGUES = {},
+
     TMTAMER_IDS = {},
 
     SUPER_RETROFALL_ID = 3,

@@ -112,6 +112,12 @@ function ToyboxMod:lerp(a, b, f)
     return a*(1-f)+b*f
 end
 
+---@param a KColor
+---@param b KColor
+function ToyboxMod:kcolorLerp(a, b, f)
+    return KColor(a.Red*(1-f)+b.Red*f, a.Green*(1-f)+b.Green*f, a.Blue*(1-f)+b.Blue*f, a.Alpha*(1-f)+b.Alpha*f)
+end
+
 ---@param rng RNG
 ---@param a number
 ---@param b number

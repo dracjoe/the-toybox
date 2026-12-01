@@ -13,7 +13,9 @@ local function postNewRoom(_)
                 failsafe = failsafe-1
             end
 
-            local poop = Isaac.Spawn(1000, ToyboxMod.EFFECT_GRID_HELPER, ToyboxMod.GRID_NUCLEAR_POOP, pos, Vector.Zero, nil):ToEffect()
+            if(failsafe > 0) then
+                local poop = Isaac.Spawn(1000, ToyboxMod.EFFECT_GRID_HELPER, ToyboxMod.GRID_NUCLEAR_POOP, pos, Vector.Zero, nil):ToEffect()
+            end
         end
     end
 end

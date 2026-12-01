@@ -148,6 +148,28 @@ local COMMANDS = {
             end
         end,
         Autocomplete = AutocompleteType.ENTITY,
+    },
+    PLAGUE = {
+        Name = "toggleplague",
+        Description = "Toggles the effect of a given plague",
+        Function = function(data, params)
+            if(params == "") then
+                for id, _ in pairs(ToyboxMod.PLAGUES) do
+                    ToyboxMod:togglePlague(id)
+                end
+            else
+                ToyboxMod:togglePlague(params, nil)
+            end
+        end,
+        Autocomplete = function(data, command, params)
+            return data.List
+        end,
+        List = {},
+        Init = function(self)
+            for _, data in ipairs(ToyboxMod.PLAGUE_DATA) do
+                table.insert(self.List, data.ID)
+            end
+        end
     }
 }
 
