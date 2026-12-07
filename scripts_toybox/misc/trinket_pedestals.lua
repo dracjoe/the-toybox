@@ -38,6 +38,7 @@ local function populateTrinketData(currentData)
         ID = 0,
         SFX = SoundEffect.SOUND_POWERUP1,
         IsTrinket = true,
+        Smelt = false,
     }
     for key, val in pairs(currentData) do
         baseData[key] = val
@@ -46,6 +47,9 @@ local function populateTrinketData(currentData)
 end
 
 local function cmpSortTrinketData(a,b)
+    if(a.IsTrinket and b.IsTrinket) then
+        return ((not a.Smelt) and 1 or 0)<((not b.Smelt) and 1 or 0)
+    end
     return (a.IsTrinket and 1 or 0)<(b.IsTrinket and 1 or 0)
 end
 
@@ -175,8 +179,9 @@ ToyboxMod:AddPriorityCallback(ModCallbacks.MC_POST_PICKUP_MORPH, CallbackPriorit
 
 local function giveQueuedPedestalTrinket(_, player)
     local data = ToyboxMod:getEntityDataTable(player)
+    print(player:IsItemQueueEmpty(), player:IsExtraAnimationFinished(), player:GetSprite():GetAnimation(), player:GetSprite():GetOverlayAnimation())
     if(#(data.PEDESTAL_TRINKET_QUEUE or {})>0) then
-        if(player:IsItemQueueEmpty()) then
+        if(player:IsItemQueueEmpty() and (player:IsExtraAnimationFinished() or player:GetSprite():GetOverlayAnimation()~="")) then
             table.sort(data.PEDESTAL_TRINKET_QUEUE, cmpSortTrinketData)
 
             local conf = Isaac.GetItemConfig()
@@ -192,7 +197,7 @@ local function giveQueuedPedestalTrinket(_, player)
                     player:QueueItem(iconf, 0, false, false, 0)
                 end
 
-                ToyboxMod.SFX:Play(first.SFX or SoundEffect.SOUND_POWERUP1)
+                ToyboxMod.SFX:Play(first.SFX or SoundEffect.SOUND_POWERUP1, 0.5)
 
                 table.remove(data.PEDESTAL_TRINKET_QUEUE, 1)
             else
@@ -201,10 +206,11 @@ local function giveQueuedPedestalTrinket(_, player)
                 local alreadySpawnedATrinket = false
                 while(#data.PEDESTAL_TRINKET_QUEUE>0) do
                     first = data.PEDESTAL_TRINKET_QUEUE[1]
+                    table.remove(data.PEDESTAL_TRINKET_QUEUE, 1)
 
                     local tconf = conf:GetTrinket(first.ID)
                     if(tconf) then
-                        if(player:GetTrinket(player:GetMaxTrinkets()-1)~=0) then
+                        if((not first.Smelt) and player:GetTrinket(player:GetMaxTrinkets()-1)~=0) then
                             local pos = player.Position+RandomVector()
                             if(alreadySpawnedATrinket) then
                                 pos = ToyboxMod.GAME:GetRoom():FindFreePickupSpawnPosition(pos, 0)
@@ -218,18 +224,24 @@ local function giveQueuedPedestalTrinket(_, player)
                             player:GetHeldSprite():SetRenderFlags(AnimRenderFlags.GOLDEN)
                         end
 
-                        if(#data.PEDESTAL_TRINKET_QUEUE==1) then
+                        pool:RemoveTrinket(first.ID & ~TrinketType.TRINKET_GOLDEN_FLAG)
+
+                        if(first.Smelt or #data.PEDESTAL_TRINKET_QUEUE==1) then
                             hud:ShowItemText(player, tconf, true)
-                            player:QueueItem(tconf, 0, false, (first.ID & TrinketType.TRINKET_GOLDEN_FLAG ~= 0), 0)
-                            ToyboxMod.SFX:Play(first.SFX or SoundEffect.SOUND_POWERUP1)
+                            ToyboxMod.SFX:Play(first.SFX or SoundEffect.SOUND_POWERUP1, 0.5)
+
+                            if(first.Smelt) then
+                                player:AddSmeltedTrinket(first.ID, true)
+                                player:AnimateTrinket(first.ID)
+
+                                break
+                            else
+                                player:QueueItem(tconf, 0, false, (first.ID & TrinketType.TRINKET_GOLDEN_FLAG ~= 0), 0)
+                            end
                         else
                             player:AddTrinket(first.ID, true)
                         end
-                        
-                        pool:RemoveTrinket(first.ID & ~TrinketType.TRINKET_GOLDEN_FLAG)
                     end
-
-                    table.remove(data.PEDESTAL_TRINKET_QUEUE, 1)
                 end
                 if(alreadySpawnedATrinket) then
                     local numSpawned = 0

@@ -53,6 +53,16 @@
 		achievement="Homunculus"
 	/>
 
+	<player birthright="Chrysopoeia" name="Endor"
+		nameimage="jonas_name.png" portrait="homunculus_portrait.png" skin="character_endor.png"
+		costumeSuffix="" skinColor="-1"
+
+		heartcontainers="2" redhearts="2" soulhearts="2"
+
+		hideachievement="Endor"
+		achievement="Endor"
+	/>
+
 	<!-- TAINTEDS -->
 
 	<player birthright="-" name="Milcom" 
@@ -93,5 +103,14 @@
 		speedmodifier="0.2" firedelaymodifier="0.7"
 
 		achievement="The Flayed (Tainted Homunculus)" bSkinParent="Homunculus"
+	/>
+
+	<player birthright="IDK" name="Endor"
+		nameimage="jonas_name.png" portrait="homunculus_portrait.png" skin="character_endor.png"
+		costumeSuffix="" skinColor="-1"
+
+		heartcontainers="2" redhearts="2" soulhearts="2"
+
+		achievement="The Mango (Tainted Endor)" bSkinParent="Endor"
 	/>
 </players>

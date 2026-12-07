@@ -219,6 +219,10 @@ include("scripts_toybox.players.homunculus.b.hp_items")
 include("scripts_toybox.players.homunculus.b.render_items")
 include("scripts_toybox.players.homunculus.b.closet_unlock")
 
+-- ENDOR
+include("scripts_toybox.players.endor.a.main")
+
+
 -- BANDIT
 --include("scripts_toybox.players.bandit.a.bandit")
 
@@ -228,6 +232,7 @@ include("scripts_toybox.players.homunculus.b.closet_unlock")
 -- CHALLENGES
 include("scripts_toybox.challenges.heart_to_heart")
 include("scripts_toybox.challenges.reduce_reuse_recycle")
+include("scripts_toybox.challenges.donde_esta_la_biblioteca")
 
 include("scripts_toybox.challenges.safari_zone")
 

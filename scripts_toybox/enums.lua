@@ -15,12 +15,15 @@ ToyboxMod.PLAYER_JONAS_B = Isaac.GetPlayerTypeByName("Jonas", true)
 ToyboxMod.PLAYER_HOMUNCULUS_A = Isaac.GetPlayerTypeByName("Homunculus", false)
 ToyboxMod.PLAYER_HOMUNCULUS_B = Isaac.GetPlayerTypeByName("Homunculus", true)
 
+ToyboxMod.PLAYER_ENDOR_A = Isaac.GetPlayerTypeByName("Endor", false)
+
 ToyboxMod.PLAYER_NOWHERE_A = Isaac.GetPlayerTypeByName("Nowhere", false)
 --#endregion
 --#region ACHIEVEMENT
 
 --- ACHIEVEMENTS - Players
 ToyboxMod.ACHIEVEMENT_HOMUNCULUS = Isaac.GetAchievementIdByName("Homunculus")
+ToyboxMod.ACHIEVEMENT_ENDOR = Isaac.GetAchievementIdByName("Endor")
 ToyboxMod.ACHIEVEMENT_MILCOM_B = Isaac.GetAchievementIdByName("The Drawn (Tainted Milcom)")
 ToyboxMod.ACHIEVEMENT_ATLAS_B = Isaac.GetAchievementIdByName("The Fractured (Tainted Atlas)")
 ToyboxMod.ACHIEVEMENT_JONAS_B = Isaac.GetAchievementIdByName("The Demented (Tainted Jonas)")
@@ -29,6 +32,7 @@ ToyboxMod.ACHIEVEMENT_HOMUNCULUS_B = Isaac.GetAchievementIdByName("The Flayed (T
 ToyboxMod.ACHIEVEMENT_SCIENTOLOGY = Isaac.GetAchievementIdByName("Scientology Challenge")
 ToyboxMod.ACHIEVEMENT_HEART_TO_HEART = Isaac.GetAchievementIdByName("Heart to Heart Challenge")
 ToyboxMod.ACHIEVEMENT_REDUCE_REUSE_RECYCLE = Isaac.GetAchievementIdByName("Reduce Reuse Recycle Challenge")
+ToyboxMod.ACHIEVEMENT_DONDE_ESTA_LA_BIBLIOTECA = Isaac.GetAchievementIdByName("Donde Esta la Biblioteca Challenge")
 --- ACHIEVEMENTS - Misc.
 ToyboxMod.ACHIEVEMENT_WONDER_DRUG = Isaac.GetAchievementIdByName("Wonder Drug")
 ToyboxMod.ACHIEVEMENT_HORSE_TRANQUILIZER = Isaac.GetAchievementIdByName("Horse Tranquilizer")
@@ -98,6 +102,7 @@ ToyboxMod.ACHIEVEMENT_SPITEFUL_PENNY = Isaac.GetAchievementIdByName("Spiteful Pe
 ToyboxMod.CHALLENGE_SCIENTOLOGY = Isaac.GetChallengeIdByName("I - Scientology")
 ToyboxMod.CHALLENGE_HEART_TO_HEART = Isaac.GetChallengeIdByName("II - Heart to Heart")
 ToyboxMod.CHALLENGE_REDUCE_REUSE_RECYCLE = Isaac.GetChallengeIdByName("III - Reduce Reuse Recycle")
+ToyboxMod.CHALLENGE_DONDE_ESTA_LA_BIBLIOTECA = Isaac.GetChallengeIdByName("V - ¿Dónde Está la Biblioteca?")
 --#endregion
 --#region ITEMPOOL
 

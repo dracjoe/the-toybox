@@ -4985,6 +4985,18 @@ enums.FUNCTIONS.AddPlayer({
     }
 })
 
+enums.FUNCTIONS.AddPlayer({
+    ID = ToyboxMod.PLAYER_ENDOR_A,
+    Name = "Endor",
+    Description = {
+        "{{Trinket}} Item pedestals in Treasure Rooms and Boss Rooms will have a random trinket attached",
+        "Trinkets attached to pedestals are gulped on pickup"
+    },
+    BirthrightDescription = {
+        "All pedestals have a trinket attached",
+        "Trinkets attached to pedestals in Boss Rooms will always be golden",
+    }
+})
 
 
 --- CATEGORIES ---

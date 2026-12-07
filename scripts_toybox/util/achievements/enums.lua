@@ -25,6 +25,10 @@ ToyboxMod:addAchievement(ToyboxMod.ACHIEVEMENT_HOMUNCULUS, function(d, p)
     return (p.COMMITED_SUICIDE_IN_WOMB or 0)>0
 end, false)
 
+ToyboxMod:addAchievement(ToyboxMod.ACHIEVEMENT_ENDOR, function(d, p)
+    return true
+end, false)
+
 -- challenges
 ToyboxMod:addAchievement(ToyboxMod.ACHIEVEMENT_SCIENTOLOGY, function(d)
     return d:Unlocked(ToyboxMod.ACHIEVEMENT_ATHEISM) and d:Unlocked(Achievement.CAIN)
@@ -34,6 +38,9 @@ ToyboxMod:addAchievement(ToyboxMod.ACHIEVEMENT_HEART_TO_HEART, function(d)
 end, false)
 ToyboxMod:addAchievement(ToyboxMod.ACHIEVEMENT_REDUCE_REUSE_RECYCLE, function(d)
     return d:GetEventCounter(EventCounter.MOTHER_KILLS)>0
+end, false)
+ToyboxMod:addAchievement(ToyboxMod.ACHIEVEMENT_DONDE_ESTA_LA_BIBLIOTECA, function(d)
+    return d:Unlocked(Achievement.BETHANY) and d:Unlocked(Achievement.SCHOOLBAG) --and d:Unlocked(ToyboxMod.ACHIEVEMENT_LIBRARY_CARD)
 end, false)
 
 -- atlas

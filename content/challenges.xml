@@ -44,6 +44,11 @@
 				startingitems="480" playertype="0" roomfilter=""
 				unlockachievement="Fertilizer"
 	/>
+	<challenge 	name="V - ¿Dónde Está la Biblioteca?" achievements="Donde Esta la Biblioteca Challenge" 
+				lockeddesc="Unlock Schoolbag, Library Card & Bethany" endstage="10" altpath="false"
+				startingitems="Schoolbag" playertype="18" roomfilter="2"
+				unlockachievement="idk yet"
+	/>
 
 	<!-- ∞ - ??? -->
 </challenges>

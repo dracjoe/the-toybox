@@ -13,6 +13,7 @@
 	<achievement name="Scientology Challenge" text="" gfx="ach_challenge_scientology.png" />
 	<achievement name="Heart to Heart Challenge" text="" gfx="ach_challenge_heart_to_heart.png" />
 	<achievement name="Reduce Reuse Recycle Challenge" text="" gfx="ach_challenge_reduce_reuse_recycle.png" />
+	<achievement name="Donde Esta la Biblioteca Challenge" text="" gfx="ach_challenge_donde_esta_la_biblioteca.png" />
 
 	<!-- Atlas unlocks -->
 	<achievement name="Prismstone" text="" gfx="ach_prismstone.png" gfxback="achpaper_atlas.png" />
@@ -80,5 +81,9 @@
 	<achievement name="Spiteful Penny" text="" gfx="ach_spiteful_penny.png" gfxback="achpaper_homunculus.png" />
 
 	<achievement name="The Flayed (Tainted Homunculus)" text="" gfx="ach_homunculus_b.png" gfxback="achpaper_homunculus.png" />
-	
+
+	<!-- Endor unlocks -->
+	<achievement name="Endor" text="" gfx="ach_endor.png" />
+
+	<achievement name="The Mango (Tainted Endor)" text="" gfx="ach_homunculus_b.png" gfxback="achpaper_homunculus.png" />
 </achievements>

@@ -20,4 +20,4 @@ local function addPedestalTrinkets(_, pickup)
 
     return trinkets
 end
-ToyboxMod:AddPriorityCallback(ToyboxMod.CUSTOM_CALLBACKS.ADD_PEDESTAL_TRINKETS, CallbackPriority.LATE+1, addPedestalTrinkets)
+ToyboxMod:AddCallback(ToyboxMod.CUSTOM_CALLBACKS.ADD_PEDESTAL_TRINKETS, addPedestalTrinkets)
