@@ -179,7 +179,6 @@ ToyboxMod:AddPriorityCallback(ModCallbacks.MC_POST_PICKUP_MORPH, CallbackPriorit
 
 local function giveQueuedPedestalTrinket(_, player)
     local data = ToyboxMod:getEntityDataTable(player)
-    print(player:IsItemQueueEmpty(), player:IsExtraAnimationFinished(), player:GetSprite():GetAnimation(), player:GetSprite():GetOverlayAnimation())
     if(#(data.PEDESTAL_TRINKET_QUEUE or {})>0) then
         if(player:IsItemQueueEmpty() and (player:IsExtraAnimationFinished() or player:GetSprite():GetOverlayAnimation()~="")) then
             table.sort(data.PEDESTAL_TRINKET_QUEUE, cmpSortTrinketData)
