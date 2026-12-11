@@ -2,6 +2,7 @@
 
 local BASE_LUCK = -13
 local LUCK_INCR = 1
+local INCR_CAP = 26
 
 ---@param pl EntityPlayer
 ---@param flag CacheFlag
@@ -21,7 +22,7 @@ local function incrementLuck(_, pl)
     local toAdd = 1+(mult-1)/2
 
     local data = ToyboxMod:getEntityDataTable(pl)
-    data.MIRROR_SHARD_COUNTER = (data.MIRROR_SHARD_COUNTER or 0)+toAdd
+    data.MIRROR_SHARD_COUNTER = math.min(INCR_CAP, (data.MIRROR_SHARD_COUNTER or 0)+toAdd)
     pl:AddCacheFlags(CacheFlag.CACHE_LUCK, true)
 end
 ToyboxMod:AddCallback(ModCallbacks.MC_POST_ENTITY_TAKE_DMG, incrementLuck, EntityType.ENTITY_PLAYER)

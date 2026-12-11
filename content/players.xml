@@ -56,6 +56,7 @@
 	<player birthright="Chrysopoeia" name="Endor"
 		nameimage="jonas_name.png" portrait="homunculus_portrait.png" skin="character_endor.png"
 		costumeSuffix="" skinColor="-1"
+		modcostume="1103"
 
 		heartcontainers="2" redhearts="2" soulhearts="2"
 

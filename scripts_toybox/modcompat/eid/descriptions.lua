@@ -2752,7 +2752,7 @@ enums.FUNCTIONS.AddTrinket({
     Name = "Mirror Shard",
     Description = {
         "\2 -13 Luck",
-        "\1 +1 Luck whenever you take damage"
+        "\1 +1 Luck whenever you take damage, up to +26 Luck"
     },
     DoubleModifiers = {
         {
